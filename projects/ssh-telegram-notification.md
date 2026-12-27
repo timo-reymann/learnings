@@ -3,7 +3,7 @@ title: SSH Login Notifications via Telegram (PAM)
 ---
 # SSH Login Notifications via Telegram (PAM)
 
-Set up instant Telegram alerts whenever an SSH session opens on a Linux server using `pam\_exec.so`.
+Set up instant Telegram alerts whenever an SSH session opens on a Linux server using `pam_exec.so`.
 
 ## 1\. Create a Telegram Bot & Get Your Chat ID
 
