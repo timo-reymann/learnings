@@ -22,7 +22,7 @@ Create `/etc/ssh/ssh-login-notify.sh`:
 
 ```bash
 #!/bin/bash
-\\\[ "$PAM_TYPE" = "open_session" ] || exit 0
+[ "$PAM_TYPE" = "open_session" ] || exit 0
 
 BOT_TOKEN="YOUR_BOT_TOKEN"
 CHAT_ID="YOUR_CHAT_ID"
@@ -33,7 +33,7 @@ IP="${PAM_RHOST:-local}"
 TEXT="SSH login: ${PAM_USER} on ${HOSTNAME} from ${IP} at ${DATE}"
 
 curl -sS --max-time 10 -X POST "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" \
-  --data-urlencode "chat\\\_id=${CHAT_ID}" \
+  --data-urlencode "chat_id=${CHAT_ID}" \
   --data-urlencode "text=${TEXT}" >/dev/null
 ```
 
