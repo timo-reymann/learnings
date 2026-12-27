@@ -13,7 +13,7 @@ Set up instant Telegram alerts whenever an SSH session opens on a Linux server u
 4. Fetch updates to find your `chat.id` (group IDs start with `-`):
 
 ```bash
-   curl -s "https://api.telegram.org/bot<YOUR\\\_BOT\\\_TOKEN>/getUpdates"
+   curl -s "https://api.telegram.org/bot<YOUR_BOT_TOKEN>/getUpdates"
    ```
 
 ## 2\. Create the Notification Script
@@ -22,18 +22,18 @@ Create `/etc/ssh/ssh-login-notify.sh`:
 
 ```bash
 #!/bin/bash
-\\\[ "$PAM\\\_TYPE" = "open\\\_session" ] || exit 0
+\\\[ "$PAM_TYPE" = "open_session" ] || exit 0
 
-BOT\\\_TOKEN="YOUR\\\_BOT\\\_TOKEN"
-CHAT\\\_ID="YOUR\\\_CHAT\\\_ID"
+BOT_TOKEN="YOUR_BOT_TOKEN"
+CHAT_ID="YOUR_CHAT_ID"
 HOSTNAME="$(hostname -f)"
 DATE="$(date '+%Y-%m-%d %H:%M:%S %Z')"
-IP="${PAM\\\_RHOST:-local}"
+IP="${PAM_RHOST:-local}"
 
-TEXT="SSH login: ${PAM\\\_USER} on ${HOSTNAME} from ${IP} at ${DATE}"
+TEXT="SSH login: ${PAM_USER} on ${HOSTNAME} from ${IP} at ${DATE}"
 
-curl -sS --max-time 10 -X POST "https://api.telegram.org/bot${BOT\\\_TOKEN}/sendMessage" \\\\
-  --data-urlencode "chat\\\_id=${CHAT\\\_ID}" \\\\
+curl -sS --max-time 10 -X POST "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" \
+  --data-urlencode "chat\\\_id=${CHAT_ID}" \
   --data-urlencode "text=${TEXT}" >/dev/null
 ```
 
@@ -46,7 +46,7 @@ sudo chmod 0700 /etc/ssh/ssh-login-notify.sh
 
 ## 3\. Hook the Script into PAM
 
-1. Verify `UsePAM yes` is enabled in `/etc/ssh/sshd/\_config`.
+1. Verify `UsePAM yes` is enabled in `/etc/ssh/sshd_config`.
 2. Back up `/etc/pam.d/sshd` and append the `pam_exec.so` directive to the file (do not run `session ...` directly as a shell command):
 
 ```bash
